@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🚀 Career Roadmap & Learning Hub</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap');
+
+    :root {
+      --pink:    #ff6b9d;
+      --purple:  #a855f7;
+      --blue:    #3b82f6;
+      --cyan:    #06b6d4;
+      --green:   #22c55e;
+      --yellow:  #f59e0b;
+      --orange:  #f97316;
+      --red:     #ef4444;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f0c29;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(168,85,247,.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(59,130,246,.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 50%, rgba(6,182,212,.1)  0%, transparent 70%);
+      animation: bgPulse 8s ease-in-out infinite alternate;
+      pointer-events: none; z-index: 0;
+    }
+    @keyframes bgPulse { 0%{opacity:.6} 100%{opacity:1} }
+
+    .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .particle {
+      position: absolute; border-radius: 50%;
+      animation: float linear infinite; opacity: .15;
+    }
+    @keyframes float {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: .15; }
+      90%  { opacity: .15; }
+      100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(15,12,41,.7);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.5rem; font-weight: 800;
+      background: linear-gradient(90deg,#ff6b9d,#a855f7,#3b82f6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: rgba(255,255,255,.7); text-decoration: none; font-weight: 500; transition: color .3s; }
+    .nav-links a:hover { color: #fff; }
+
+    .hero {
+      position: relative; z-index: 1;
+      text-align: center; padding: 6rem 2rem 4rem;
+    }
+    .hero-badge {
+      display: inline-block; padding: .4rem 1.2rem; border-radius: 50px;
+      background: rgba(168,85,247,.2); border: 1px solid rgba(168,85,247,.4);
+      font-size: .85rem; font-weight: 600; color: #c084fc; margin-bottom: 1.5rem;
+      animation: fadeDown .8s ease;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900; line-height: 1.1; animation: fadeDown .9s ease;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg,#ff6b9d,#a855f7,#3b82f6,#06b6d4);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-size: 300%;
+      animation: gradientShift 4s ease infinite alternate;
+    }
+    @keyframes gradientShift { 0%{background-position:0%} 100%{background-position:100%} }
+    .hero p {
+      font-size: 1.15rem; color: rgba(255,255,255,.65);
+      max-width: 600px; margin: 1.2rem auto 2.5rem; animation: fadeDown 1s ease;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeDown 1.1s ease; }
+    .btn {
+      padding: .8rem 2rem; border-radius: 50px;
+      font-weight: 700; font-size: 1rem; cursor: pointer;
+      border: none; transition: transform .2s, box-shadow .2s; text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+    .btn-primary { background: linear-gradient(135deg,#a855f7,#3b82f6); color: #fff; }
+    .btn-outline { background: transparent; border: 2px solid rgba(255,255,255,.3); color: #fff; }
+
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+    section { position: relative; z-index: 1; padding: 5rem 2rem; }
+    .section-title { text-align: center; margin-bottom: 3.5rem; }
+    .section-title h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; }
+    .section-title p { color: rgba(255,255,255,.55); margin-top: .6rem; }
+
+    /* ── ROADMAP ── */
+    .roadmap-container { max-width: 900px; margin: 0 auto; position: relative; }
+    .roadmap-container::before {
+      content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(to bottom,#a855f7,#3b82f6,#06b6d4,#22c55e,#f59e0b,#f97316,#ef4444,#ff6b9d);
+      transform: translateX(-50%); border-radius: 999px;
+    }
+    .road-item {
+      display: flex; align-items: center; gap: 2rem;
+      margin-bottom: 3rem; animation: fadeIn .6s ease both;
+    }
+    .road-item:nth-child(even) { flex-direction: row-reverse; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+    .road-card {
+      flex: 1; background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(10px);
+      border-radius: 20px; padding: 1.5rem;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .road-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+    .road-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .4rem; }
+    .road-card p  { font-size: .85rem; color: rgba(255,255,255,.6); line-height: 1.6; }
+    .road-card .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+    .tag { padding: .2rem .7rem; border-radius: 50px; font-size: .72rem; font-weight: 600; background: rgba(255,255,255,.1); }
+
+    .road-dot {
+      width: 60px; height: 60px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; flex-shrink: 0; position: relative; z-index: 2;
+      box-shadow: 0 0 20px rgba(0,0,0,.5); animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 20px rgba(0,0,0,.5)} 50%{box-shadow:0 0 35px rgba(255,255,255,.25)} }
+
+    .step-1 .road-dot  { background: linear-gradient(135deg,#a855f7,#7c3aed); }
+    .step-1 .road-card { border-color: rgba(168,85,247,.4); }
+    .step-2 .road-dot  { background: linear-gradient(135deg,#3b82f6,#1d4ed8); }
+    .step-2 .road-card { border-color: rgba(59,130,246,.4); }
+    .step-3 .road-dot  { background: linear-gradient(135deg,#06b6d4,#0891b2); }
+    .step-3 .road-card { border-color: rgba(6,182,212,.4); }
+    .step-4 .road-dot  { background: linear-gradient(135deg,#22c55e,#16a34a); }
+    .step-4 .road-card { border-color: rgba(34,197,94,.4); }
+    .step-5 .road-dot  { background: linear-gradient(135deg,#f59e0b,#d97706); }
+    .step-5 .road-card { border-color: rgba(245,158,11,.4); }
+    .step-6 .road-dot  { background: linear-gradient(135deg,#f97316,#ea580c); }
+    .step-6 .road-card { border-color: rgba(249,115,22,.4); }
+    .step-7 .road-dot  { background: linear-gradient(135deg,#ef4444,#dc2626); }
+    .step-7 .road-card { border-color: rgba(239,68,68,.4); }
+    .step-8 .road-dot  { background: linear-gradient(135deg,#ff6b9d,#e11d48); }
+    .step-8 .road-card { border-color: rgba(255,107,157,.4); }
+    .step-9 .road-dot  { background: linear-gradient(135deg,#8b5cf6,#06b6d4); }
+    .step-9 .road-card { border-color: rgba(139,92,246,.4); }
+    .step-10 .road-dot { background: linear-gradient(135deg,#22c55e,#f59e0b); }
+    .step-10 .road-card{ border-color: rgba(34,197,94,.4); }
+
+    /* ── COURSES ── */
+    .courses-section { background: rgba(255,255,255,.02); }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; margin-bottom: 2.5rem; }
+    .filter-btn {
+      padding: .5rem 1.3rem; border-radius: 50px;
+      border: 2px solid rgba(255,255,255,.15); background: transparent;
+      color: rgba(255,255,255,.7); cursor: pointer; font-family: inherit;
+      font-size: .85rem; font-weight: 600; transition: all .25s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: linear-gradient(135deg,#a855f7,#3b82f6); border-color: transparent; color: #fff;
+    }
+    .courses-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+    }
+    .course-card {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 24px; padding: 1.8rem; cursor: pointer;
+      transition: transform .3s, box-shadow .3s; position: relative; overflow: hidden;
+      text-decoration: none; color: inherit; display: block;
+    }
+    .course-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--card-gradient); opacity: 0; transition: opacity .3s;
+    }
+    .course-card:hover { transform: translateY(-8px) scale(1.02); }
+    .course-card:hover::before { opacity: .12; }
+    .course-card:hover { box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+    .course-emoji { font-size: 3rem; margin-bottom: .8rem; display: block; }
+    .course-label { font-size: .7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: .4rem; }
+    .course-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+    .course-card p  { font-size: .82rem; color: rgba(255,255,255,.55); line-height: 1.6; }
+    .course-channel { margin-top: 1rem; display: flex; align-items: center; gap: .5rem; font-size: .78rem; font-weight: 600; color: rgba(255,255,255,.5); }
+    .yt-badge { background: #ff0000; color: #fff; padding: .2rem .6rem; border-radius: 6px; font-size: .68rem; font-weight: 800; }
+    .open-btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      margin-top: 1.2rem; padding: .5rem 1.1rem; border-radius: 50px;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      font-size: .78rem; font-weight: 700; transition: background .25s;
+    }
+    .open-btn:hover { background: rgba(255,255,255,.2); }
+
+    /* ── STATS ── */
+    .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; max-width: 900px; margin: 0 auto; }
+    .stat-box {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px; padding: 2rem 3rem; text-align: center; transition: transform .3s;
+    }
+    .stat-box:hover { transform: scale(1.05); }
+    .stat-box .num  { font-size: 2.8rem; font-weight: 900; }
+    .stat-box .lbl  { color: rgba(255,255,255,.5); font-size: .9rem; }
+
+    footer {
+      position: relative; z-index: 1; text-align: center; padding: 3rem 2rem;
+      border-top: 1px solid rgba(255,255,255,.08); color: rgba(255,255,255,.4); font-size: .88rem;
+    }
+
+    .modal-overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.7); backdrop-filter: blur(8px); align-items: center; justify-content: center; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: #1a1040; border: 1px solid rgba(255,255,255,.15); border-radius: 28px; padding: 2.5rem; max-width: 480px; width: 90%; text-align: center; animation: popIn .4s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes popIn { from{opacity:0;transform:scale(.85)} to{opacity:1;transform:scale(1)} }
+    .modal .m-emoji { font-size: 4rem; }
+    .modal h3 { font-size: 1.5rem; font-weight: 800; margin: .8rem 0 .5rem; }
+    .modal p  { color: rgba(255,255,255,.6); margin-bottom: 1.5rem; }
+    .modal-btns { display: flex; gap: 1rem; justify-content: center; }
+
+    #progress-bar { position: fixed; top: 0; left: 0; height: 3px; z-index: 999; background: linear-gradient(90deg,#ff6b9d,#a855f7,#3b82f6,#06b6d4); width: 0%; transition: width .1s; }
+
+    @media(max-width:640px) {
+      .roadmap-container::before { left: 28px; }
+      .road-item, .road-item:nth-child(even) { flex-direction: column; align-items: flex-start; padding-left: 60px; }
+      .road-dot { position: absolute; left: 0; width: 50px; height: 50px; font-size: 1.4rem; }
+      .road-item { position: relative; }
+    }
+  /* ── AI FLOATING ASSISTANT ── */
+  .ai-fab {
+    position: fixed; bottom: 25px; right: 25px; z-index: 1000;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: linear-gradient(135deg, #a855f7, #3b82f6);
+    border: none; color: #fff; font-size: 1.8rem;
+    box-shadow: 0 10px 30px rgba(168,85,247,.5);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .ai-fab:hover { transform: scale(1.08); box-shadow: 0 15px 40px rgba(168,85,247,.7); }
+  .ai-window {
+    position: fixed; bottom: 95px; right: 25px; z-index: 1000;
+    width: 350px; max-width: 90vw; height: 460px;
+    background: rgba(26, 16, 64, 0.95); backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,.15); border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.6);
+    display: none; flex-direction: column; overflow: hidden;
+    animation: popIn .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .ai-window.open { display: flex; }
+  .ai-header {
+    background: linear-gradient(135deg, rgba(168,85,247,.3), rgba(59,130,246,.3));
+    padding: .9rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,.1);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .ai-title { font-size: .95rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; }
+  .ai-close { background: transparent; border: none; color: #fff; font-size: 1.2rem; cursor: pointer; }
+  .ai-msgs {
+    flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: .7rem; font-size: .83rem;
+  }
+  .ai-bubble {
+    padding: .6rem .9rem; border-radius: 14px; max-width: 82%; line-height: 1.45; word-wrap: break-word;
+  }
+  .ai-bubble.bot {
+    background: rgba(255,255,255,.1); border-bottom-left-radius: 4px; align-self: flex-start;
+  }
+  .ai-bubble.user {
+    background: linear-gradient(135deg, #a855f7, #3b82f6); border-bottom-right-radius: 4px; align-self: flex-end; color: #fff;
+  }
+  .ai-input-wrap {
+    padding: .7rem; border-top: 1px solid rgba(255,255,255,.1);
+    display: flex; gap: .5rem; background: rgba(15,12,41,.5);
+  }
+  .ai-input {
+    flex: 1; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50px; padding: .5rem .9rem; color: #fff; font-size: .82rem; font-family: inherit; outline: none;
+  }
+  .ai-send {
+    background: linear-gradient(135deg, #a855f7, #3b82f6); border: none; border-radius: 50%;
+    width: 36px; height: 36px; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div class="particles" id="particles"></div>
+
+<nav>
+  <div class="logo">🚀 CareerMap</div>
+  <div class="nav-links">
+    <a href="#roadmap">Roadmap</a>
+    <a href="#courses">Courses</a>
+    <a href="#stats">Stats</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">✨ Your Journey Starts Here</div>
+  <h1>From <span>Intermediate</span><br>to Your Dream Job 🎯</h1>
+  <p>Follow the step-by-step roadmap, master in-demand skills, and land your first job — all with the best free YouTube resources!</p>
+  <div class="hero-btns">
+    <a href="#roadmap" class="btn btn-primary">🗺️ View Roadmap</a>
+    <a href="#courses" class="btn btn-outline">📚 Browse Courses</a>
+  </div>
+</div>
+
+<section id="roadmap">
+  <div class="section-title">
+    <h2>🗺️ Career Roadmap</h2>
+    <p>10 power-packed stages from Intermediate → Dream Job</p>
+  </div>
+  <div class="roadmap-container">
+    <div class="road-item step-1">
+      <div class="road-card"><h3>🧠 Strengthen Core Skills</h3><p>Revisit fundamentals — logic, problem solving, communication. A strong base = fast growth. Identify your weak spots and crush them.</p><div class="tags"><span class="tag">DSA</span><span class="tag">Logic</span><span class="tag">Communication</span></div></div>
+      <div class="road-dot">🧠</div><div style="flex:1"></div>
+    </div>
+    <div class="road-item step-2">
+      <div style="flex:1"></div><div class="road-dot">📖</div>
+      <div class="road-card"><h3>📖 Pick Your Domain</h3><p>Choose your path: Web Dev, Data Science, UI/UX, Cyber Security, or Content Creation. Niche focus = faster expertise.</p><div class="tags"><span class="tag">Web Dev</span><span class="tag">Data Science</span><span class="tag">UI/UX</span></div></div>
+    </div>
+    <div class="road-item step-3">
+      <div class="road-card"><h3>🛠️ Build Real Projects</h3><p>Theory alone won't get you hired. Build 3–5 solid projects that solve real problems. Upload to GitHub. Quality > Quantity.</p><div class="tags"><span class="tag">GitHub</span><span class="tag">Portfolio</span><span class="tag">Projects</span></div></div>
+      <div class="road-dot">🛠️</div><div style="flex:1"></div>
+    </div>
+    <div class="road-item step-4">
+      <div style="flex:1"></div><div class="road-dot">🌍</div>
+      <div class="road-card"><h3>🌍 Contribute to Open Source</h3><p>Find beginner-friendly issues on GitHub. Open source shows employers you can work in team codebases and collaborate.</p><div class="tags"><span class="tag">GitHub</span><span class="tag">Collaboration</span><span class="tag">PRs</span></div></div>
+    </div>
+    <div class="road-item step-5">
+      <div class="road-card"><h3>📝 Polish Resume & LinkedIn</h3><p>Write an ATS-friendly resume. Optimize LinkedIn with a great headline, photo, and project descriptions. Recruiters come to YOU.</p><div class="tags"><span class="tag">Resume</span><span class="tag">LinkedIn</span><span class="tag">ATS</span></div></div>
+      <div class="road-dot">📝</div><div style="flex:1"></div>
+    </div>
+    <div class="road-item step-6">
+      <div style="flex:1"></div><div class="road-dot">🔍</div>
+      <div class="road-card"><h3>🔍 Apply Strategically</h3><p>Target 10–15 companies per week. Use LinkedIn, Naukri, Internshala, AngelList. Customize cover letters. Track applications in a sheet.</p><div class="tags"><span class="tag">LinkedIn</span><span class="tag">Naukri</span><span class="tag">Strategy</span></div></div>
+    </div>
+    <div class="road-item step-7">
+      <div class="road-card"><h3>💡 Master Technical Interviews</h3><p>Practice coding problems daily on LeetCode / HackerRank. Study system design. Do mock interviews. Code confidently under pressure.</p><div class="tags"><span class="tag">LeetCode</span><span class="tag">System Design</span><span class="tag">Mocks</span></div></div>
+      <div class="road-dot">💡</div><div style="flex:1"></div>
+    </div>
+    <div class="road-item step-8">
+      <div style="flex:1"></div><div class="road-dot">🤝</div>
+      <div class="road-card"><h3>🤝 Ace HR & Soft Skills</h3><p>Prepare STAR method answers. Research the company culture. Dress well, communicate clearly, show passion. HR rounds are winnable!</p><div class="tags"><span class="tag">STAR Method</span><span class="tag">Soft Skills</span><span class="tag">HR</span></div></div>
+    </div>
+    <div class="road-item step-9">
+      <div class="road-card"><h3>💰 Negotiate Your Offer</h3><p>Don't accept the first offer blindly. Research market rates (Glassdoor, AmbitionBox). Negotiate salary, perks, and remote options confidently.</p><div class="tags"><span class="tag">Salary</span><span class="tag">Negotiation</span><span class="tag">Benefits</span></div></div>
+      <div class="road-dot">💰</div><div style="flex:1"></div>
+    </div>
+    <div class="road-item step-10">
+      <div style="flex:1"></div><div class="road-dot">🎉</div>
+      <div class="road-card"><h3>🎉 Day 1 — You're Hired!</h3><p>Congratulations! You made it! 🥳 Show up eager to learn, build relationships, and remember — this is just the beginning of your journey!</p><div class="tags"><span class="tag">🚀 Hired!</span><span class="tag">New Chapter</span><span class="tag">Keep Growing</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="courses" class="courses-section">
+  <div class="section-title">
+    <h2>📚 Learn From the Best</h2>
+    <p>Click any course card to open the best YouTube channel instantly!</p>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCards('all',this)">🌟 All</button>
+    <button class="filter-btn" onclick="filterCards('tech',this)">💻 Tech</button>
+    <button class="filter-btn" onclick="filterCards('creative',this)">🎨 Creative</button>
+    <button class="filter-btn" onclick="filterCards('language',this)">🌍 Languages</button>
+    <button class="filter-btn" onclick="filterCards('business',this)">💼 Business</button>
+    <button class="filter-btn" onclick="filterCards('lifestyle',this)">🏋️ Lifestyle</button>
+  </div>
+  <div class="courses-grid" id="coursesGrid"></div>
+</section>
+
+<section id="stats">
+  <div class="section-title"><h2>📊 By the Numbers</h2><p>Your roadmap to success, quantified</p></div>
+  <div class="stats">
+    <div class="stat-box"><div class="num" style="background:linear-gradient(135deg,#a855f7,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent">10</div><div class="lbl">Roadmap Stages</div></div>
+    <div class="stat-box"><div class="num" style="background:linear-gradient(135deg,#f97316,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent">20+</div><div class="lbl">Top YT Channels</div></div>
+    <div class="stat-box"><div class="num" style="background:linear-gradient(135deg,#22c55e,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent">6</div><div class="lbl">Skill Categories</div></div>
+    <div class="stat-box"><div class="num" style="background:linear-gradient(135deg,#ff6b9d,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent">∞</div><div class="lbl">Your Potential</div></div>
+  </div>
+</section>
+
+<footer>
+  <p>🚀 CareerMap — Built with ❤️ to help you reach your dream job &nbsp;|&nbsp; <span style="color:#a855f7">Start today, celebrate tomorrow 🎉</span></p>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="m-emoji" id="mEmoji"></div>
+    <h3 id="mTitle"></h3>
+    <p id="mDesc"></p>
+    <div id="mCourseLinks" style="display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.4rem;"></div>
+    <div class="modal-btns">
+      <button class="btn btn-primary" id="mMainBtn" onclick="openYT()">▶️ Open in YouTube</button>
+      <button class="btn btn-outline" onclick="closeModal()">✖ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating AI Assistant -->
+<button class="ai-fab" id="aiFab" onclick="toggleAIChat()" title="Ask AI Assistant">🤖</button>
+<div class="ai-window" id="aiWindow">
+  <div class="ai-header">
+    <div class="ai-title">🤖 <span>Career AI Buddy</span></div>
+    <div style="display:flex;align-items:center;gap:.5rem;">
+      <select id="aiLangSelect" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;font-size:.7rem;padding:.2rem .4rem;outline:none;">
+        <option value="en" selected>English</option>
+        <option value="hi">हिंदी (Hindi)</option>
+        <option value="te">తెలుగు (Telugu)</option>
+      </select>
+      <button class="ai-close" onclick="toggleAIChat()">✕</button>
+    </div>
+  </div>
+  <div class="ai-msgs" id="aiMsgs">
+    <div class="ai-bubble bot" id="aiGreeting">👋 Hi! I'm your Career Roadmap AI. Ask me about courses, career tips, roadmaps or interview prep!</div>
+  </div>
+  <div class="ai-input-wrap">
+    <input type="text" class="ai-input" id="aiInput" placeholder="Ask anything in English/Hindi/Telugu..." onkeydown="if(event.key==='Enter')sendAIMsg()"/>
+    <button class="ai-send" onclick="sendAIMsg()">➤</button>
+  </div>
+</div>
+
+<script>
+  function toggleAIChat(){
+    document.getElementById('aiWindow').classList.toggle('open');
+  }
+
+  const aiLangSelect = document.getElementById('aiLangSelect');
+  aiLangSelect.addEventListener('change', () => {
+    const l = aiLangSelect.value;
+    const greet = document.getElementById('aiGreeting');
+    if(l === 'te') greet.textContent = "👋 నమస్కారం! నేను మీ కెరీర్ AI అసిస్టెంట్. కోర్సులు, జాబ్ రోడ్‌మ్యాప్, ఇంటర్వ్యూ ప్రిపరేషన్ గురించి ఏదైనా అడగండి!";
+    else if(l === 'hi') greet.textContent = "👋 नमस्ते! मैं आपका करियर AI असिस्टेंट हूँ। कोर्सेज, जॉब रोडमैप और इंटरव्यू टिप्स के बारे में कुछ भी पूछें!";
+    else greet.textContent = "👋 Hi! I'm your Career Roadmap AI. Ask me about courses, career tips, roadmaps or interview prep!";
+  });
+
+  function sendAIMsg(){
+    const inp = document.getElementById('aiInput');
+    const txt = inp.value.trim();
+    if(!txt) return;
+    const msgs = document.getElementById('aiMsgs');
+    msgs.innerHTML += `<div class="ai-bubble user">${txt}</div>`;
+    inp.value = '';
+    msgs.scrollTop = msgs.scrollHeight;
+
+    const lang = document.getElementById('aiLangSelect').value;
+
+    setTimeout(() => {
+      let reply = "";
+      const low = txt.toLowerCase();
+
+      // Telugu Response
+      if(lang === 'te'){
+        if(low.includes('web') || low.includes('coding') || low.includes('full stack') || low.includes('dev')){
+          reply = "వెబ్ డెవలప్‌మెంట్ కోసం మా కోర్సుల్లో అందించిన 'Full-Stack Web Dev' వీడియోని చూడండి. పూర్తి కాన్సెప్ట్‌లు నేర్చుకోండి!";
+        } else if(low.includes('edit') || low.includes('video')){
+          reply = "వీడియో ఎడిటింగ్ కోసం పైన ఇవ్వబడిన వీడియో ఎడిటింగ్ మాస్టర్ క్లాస్ చూడండి. Premiere Pro మరియు DaVinci లో నైపుణ్యం సాధించండి!";
+        } else if(low.includes('game') || low.includes('gaming')){
+          reply = "గేమింగ్ మరియు గేమ్ డెవలప్‌మెంట్ కోసం పైన ఇచ్చిన గేమింగ్ ఛానల్ సబ్‌స్క్రైబ్ చేసుకోండి!";
+        } else if(low.includes('design') || low.includes('ui') || low.includes('ux')){
+          reply = "UI/UX & గ్రాఫిక్ డిజైనింగ్ కోసం పైన చేర్చిన UI/UX ట్యుటోరియల్ చూడండి. Figma & డిజైన్ ప్రిన్సిపల్స్ నేర్చుకోండి!";
+        } else if(low.includes('ai') || low.includes('python') || low.includes('ml')){
+          reply = "AI, మెషిన్ లెర్నింగ్ మరియు పైథాన్ కోసం మా పూర్తి ప్లేలిస్ట్ లింక్ చెక్ చేయండి!";
+        } else if(low.includes('java') || low.includes('dsa')){
+          reply = "జావా మరియు DSA నేర్చుకోవడానికి మా పూర్తి ప్లేలిస్ట్ లింక్ అందుబాటులో ఉంది!";
+        } else if(low.includes('job') || low.includes('interview') || low.includes('resume')){
+          reply = "ఇంటర్వ్యూల కోసం రోడ్‌మ్యాప్‌లోని 7 & 8 వ దశలను ఫాలో అవ్వండి. LeetCode ప్రాక్టీస్ చేయండి మరియు STAR పద్ధతిని ఉపయోగించండి!";
+        } else {
+          reply = "చక్కని ప్రశ్న! పైన ఉన్న కోర్సుల విభాగంలో అన్ని నైపుణ్యాల కోసం తాజా యూట్యూబ్ లింకులు అందుబాటులో ఉన్నాయి. మీరు ఏ విభాగం ఎంచుకోవాలనుకుంటున్నారు?";
+        }
+      }
+      // Hindi Response
+      else if(lang === 'hi'){
+        if(low.includes('web') || low.includes('coding') || low.includes('full stack') || low.includes('dev')){
+          reply = "फुल स्टैक वेब डेवलपमेंट के लिए ऊपर दिया गया 'Full-Stack Web Dev' ट्यूटोरियल देखें और प्रोजेक्ट्स बनाना शुरू करें!";
+        } else if(low.includes('edit') || low.includes('video')){
+          reply = "वीडियो एडिटिंग के लिए ऊपर जोड़ा गया वीडियो एडिटिंग कोर्स देखें और Premiere Pro में मास्टरी हासिल करें!";
+        } else if(low.includes('game') || low.includes('gaming')){
+          reply = "गेमिंग और गेम डेवलपमेंट सीखने के लिए ऊपर दिया गया गेमिंग चैनल लिंक देखें!";
+        } else if(low.includes('design') || low.includes('ui') || low.includes('ux')){
+          reply = "UI/UX और ग्राफिक डिजाइनिंग के लिए ऊपर दिया गया मास्टरक्लास देखें। Figma सीखकर बेहतरीन पोर्टफोलियो बनाएं!";
+        } else if(low.includes('ai') || low.includes('python') || low.includes('ml')){
+          reply = "AI, मशीन लर्निंग और Python सीखने के लिए ऊपर दी गई पूरी प्लेलिस्ट देखें!";
+        } else if(low.includes('java') || low.includes('dsa')){
+          reply = "Java और Data Structures (DSA) के लिए पूरी प्लेलिस्ट ऊपर कोर्सेज में जोड़ी गई है!";
+        } else if(low.includes('job') || low.includes('interview') || low.includes('resume')){
+          reply = "इंटरव्यू और पहली नौकरी के लिए रोडमैप के स्टेप्स 7 और 8 को फॉलो करें। LeetCode और STAR मेथड का अभ्यास करें!";
+        } else {
+          reply = "बहुत बढ़िया सवाल! ऊपर दिए गए कोर्सेज सेक्शन में आपके लिए बेहतरीन YouTube ट्यूटोरियल्स जोड़े गए हैं। आप कौन सा कोर्स शुरू करना चाहते हैं?";
+        }
+      }
+      // English Response
+      else {
+        if(low.includes('web') || low.includes('coding') || low.includes('full stack') || low.includes('dev')){
+          reply = "For Web Development, check out our newly added Full-Stack tutorial link above to build industry-ready apps!";
+        } else if(low.includes('edit') || low.includes('video')){
+          reply = "For video editing, watch the masterclass linked above to learn cuts, pacing, Premiere Pro, and color grading!";
+        } else if(low.includes('game') || low.includes('gaming')){
+          reply = "For gaming and game development, check out the dedicated Gaming Channel link added above!";
+        } else if(low.includes('design') || low.includes('ui') || low.includes('ux')){
+          reply = "For UI/UX and Graphic Design, watch the masterclass linked in our courses to master Figma and layout principles!";
+        } else if(low.includes('ai') || low.includes('python') || low.includes('ml')){
+          reply = "For AI & Machine Learning with Python, check out the complete playlist linked above!";
+        } else if(low.includes('java') || low.includes('dsa')){
+          reply = "For Java and Data Structures & Algorithms, we have added the full YouTube playlist right in the course section!";
+        } else if(low.includes('job') || low.includes('interview') || low.includes('resume')){
+          reply = "For interviews and landing your first job, practice DSA daily, build 3 real projects, and follow the STAR technique for HR!";
+        } else {
+          reply = "That's a great question! Explore the curated course cards above. All genuine YouTube course links have been updated!";
+        }
+      }
+
+      msgs.innerHTML += `<div class="ai-bubble bot">${reply}</div>`;
+      msgs.scrollTop = msgs.scrollHeight;
+    }, 450);
+  }
+</script>
+
+<script>
+  const courses = [
+    {cat:'tech',emoji:'💻',label:'Web Development',title:'Full-Stack Web Dev',desc:'HTML, CSS, JS, React, Node — full stack development.',channel:'Full Stack Masterclass',url:'https://youtu.be/F4zr1aMevB4?si=zeY_YNilv96YBs4i',gradient:'linear-gradient(135deg,#3b82f6,#8b5cf6)',accent:'#60a5fa',
+     links:[
+       {lang:'▶ Full Stack Course',url:'https://youtu.be/F4zr1aMevB4?si=zeY_YNilv96YBs4i'}
+     ]},
+    {cat:'creative',emoji:'🎬',label:'Video Editing',title:'Video Editing Pro',desc:'Premiere Pro, DaVinci Resolve, cuts, effects & color grading.',channel:'Video Editing Course',url:'https://youtu.be/S523zcZGeNI?si=jLIdHS1S5KWfyQNH',gradient:'linear-gradient(135deg,#ef4444,#f97316)',accent:'#f87171',
+     links:[
+       {lang:'▶ Video Editing Tutorial',url:'https://youtu.be/S523zcZGeNI?si=jLIdHS1S5KWfyQNH'}
+     ]},
+    {cat:'creative',emoji:'🎮',label:'Gaming',title:'Game Development & Gaming',desc:'Game dev tutorials, mechanics, game design & playthroughs.',channel:'Gaming Master Channel',url:'https://www.youtube.com/channel/UCrPezsltlsZZiEkxTE2l39g?sub_confirmation=1',gradient:'linear-gradient(135deg,#a855f7,#3b82f6)',accent:'#c084fc',
+     links:[
+       {lang:'▶ Gaming Channel',url:'https://www.youtube.com/channel/UCrPezsltlsZZiEkxTE2l39g?sub_confirmation=1'}
+     ]},
+    {cat:'creative',emoji:'🎨',label:'Graphic Design & UI/UX',title:'Graphic Design / UI/UX',desc:'Photoshop, Illustrator, Figma, wireframing & prototyping complete guide.',channel:'UI/UX & Design Tutorial',url:'https://youtu.be/j6Ule7GXaRs?si=BDeKok3w2Jqa8V_T',gradient:'linear-gradient(135deg,#ff6b9d,#a855f7)',accent:'#f472b6',
+     links:[
+       {lang:'▶ UI/UX & Design Masterclass',url:'https://youtu.be/j6Ule7GXaRs?si=BDeKok3w2Jqa8V_T'}
+     ]},
+    {cat:'tech',emoji:'🤖',label:'AI & ML / Python',title:'AI & Machine Learning (Python)',desc:'Neural networks, Python programming, and ML algorithms from scratch.',channel:'AI & ML Playlist',url:'https://youtube.com/playlist?list=PLS8lzSv6JRJ2OC7KVp05jqtY4MgLsitdX&si=FeS0xmpmYq7Yhdej',gradient:'linear-gradient(135deg,#8b5cf6,#06b6d4)',accent:'#a78bfa',
+     links:[
+       {lang:'▶ AI & ML Complete Playlist',url:'https://youtube.com/playlist?list=PLS8lzSv6JRJ2OC7KVp05jqtY4MgLsitdX&si=FeS0xmpmYq7Yhdej'}
+     ]},
+    {cat:'tech',emoji:'🗄️',label:'Data Analytics',title:'Data Analytics (Excel, SQL, Power BI)',desc:'Master Excel, SQL queries, and Power BI dashboard creation for data roles.',channel:'Data Analytics Masterclass',url:'https://youtu.be/4yEIZ9KZ_aQ?si=ajGvYgZBFDPq4ceI',gradient:'linear-gradient(135deg,#f97316,#ef4444)',accent:'#fb923c',
+     links:[
+       {lang:'▶ Data Analytics Full Course',url:'https://youtu.be/4yEIZ9KZ_aQ?si=ajGvYgZBFDPq4ceI'}
+     ]},
+    {cat:'tech',emoji:'🛡️',label:'Cybersecurity',title:'Cybersecurity & Ethical Hacking',desc:'Network security, ethical hacking, vulnerability assessments & defense.',channel:'Cybersecurity Full Course',url:'https://youtu.be/K-WLfzXmX3U?si=mA7M3GKnK964m_cR',gradient:'linear-gradient(135deg,#22c55e,#06b6d4)',accent:'#4ade80',
+     links:[
+       {lang:'▶ Cybersecurity Master Tutorial',url:'https://youtu.be/K-WLfzXmX3U?si=mA7M3GKnK964m_cR'}
+     ]},
+    {cat:'language',emoji:'☕',label:'Languages & DSA',title:'Java & Data Structures (DSA)',desc:'Core Java fundamentals, Object Oriented Programming, and complete Data Structures & Algorithms.',channel:'Java & DSA Playlist',url:'https://youtube.com/playlist?list=PL40oTeawokV-qbPcZy0YV_XUDIl5QvEgl&si=3YBEymqF21P3Fm8Q',gradient:'linear-gradient(135deg,#ef4444,#f59e0b)',accent:'#fca5a5',
+     links:[
+       {lang:'▶ Java & DSA Complete Playlist',url:'https://youtube.com/playlist?list=PL40oTeawokV-qbPcZy0YV_XUDIl5QvEgl&si=3YBEymqF21P3Fm8Q'}
+     ]},
+    {cat:'business',emoji:'📣',label:'Business & Marketing',title:'Business & Digital Marketing',desc:'SEO, social media growth, lead generation, branding & digital ads.',channel:'Digital Marketing Masterclass',url:'https://youtu.be/5C25EDLvdPw?si=wMJjpFc8Y5TFGvpB',gradient:'linear-gradient(135deg,#f97316,#ef4444)',accent:'#fed7aa',
+     links:[
+       {lang:'▶ Digital Marketing Full Course',url:'https://youtu.be/5C25EDLvdPw?si=wMJjpFc8Y5TFGvpB'}
+     ]},
+    {cat:'lifestyle',emoji:'🏋️',label:'Fitness',title:'Workout & Strength Training',desc:'Science-based training, calisthenics, and nutrition for peak performance.',channel:'Jeff Nippard',url:'https://www.youtube.com/@JeffNippard',gradient:'linear-gradient(135deg,#ef4444,#f97316)',accent:'#fca5a5'},
+    {cat:'lifestyle',emoji:'🧘',label:'Mental Health',title:'Mindset & Productivity',desc:'Habits, focus, procrastination fixes, and building a growth mindset.',channel:'Thomas Frank',url:'https://www.youtube.com/@Thomasfrank',gradient:'linear-gradient(135deg,#06b6d4,#a855f7)',accent:'#67e8f9'},
+    {cat:'lifestyle',emoji:'🍳',label:'Cooking',title:'Learn to Cook',desc:'Quick, healthy, delicious recipes — from total beginner to home chef.',channel:'Joshua Weissman',url:'https://www.youtube.com/@JoshuaWeissman',gradient:'linear-gradient(135deg,#f59e0b,#ef4444)',accent:'#fcd34d'},
+  ];
+
+  let currentUrl = '';
+  function renderCards(filter) {
+    const grid = document.getElementById('coursesGrid');
+    grid.innerHTML = '';
+    const filtered = filter === 'all' ? courses : courses.filter(c => c.cat === filter);
+    filtered.forEach((c, i) => {
+      const card = document.createElement('div');
+      card.className = 'course-card';
+      card.style.cssText = `--card-gradient:${c.gradient};--accent:${c.accent};animation:fadeIn .4s ease ${i*0.05}s both`;
+      card.innerHTML = `<span class="course-emoji">${c.emoji}</span><div class="course-label">${c.label}</div><h3>${c.title}</h3><p>${c.desc}</p><div class="course-channel"><span class="yt-badge">▶ YouTube</span>${c.channel}</div><div class="open-btn">🔗 Open Channel →</div>`;
+      card.onclick = () => openModal(c);
+      grid.appendChild(card);
+    });
+  }
+  function filterCards(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards(cat);
+  }
+  function openModal(c) {
+    document.getElementById('mEmoji').textContent  = c.emoji;
+    document.getElementById('mTitle').textContent  = c.title;
+    document.getElementById('mDesc').textContent   = c.desc;
+    currentUrl = c.url;
+
+    const linksBox = document.getElementById('mCourseLinks');
+    linksBox.innerHTML = '';
+
+    if (c.links && c.links.length > 0) {
+      document.getElementById('mMainBtn').style.display = 'none';
+      c.links.forEach(l => {
+        linksBox.innerHTML += `
+          <a href="${l.url}" target="_blank" class="btn btn-primary" style="padding:.6rem 1rem;font-size:.85rem;text-decoration:none;display:inline-block;margin-bottom:.4rem;">
+            ▶️ ${l.lang}
+          </a>
+        `;
+      });
+    } else {
+      document.getElementById('mMainBtn').style.display = 'inline-block';
+      linksBox.innerHTML = `<div style="font-size:.82rem;color:rgba(255,255,255,.6);margin-bottom:.5rem;">Channel: ${c.channel}</div>`;
+    }
+
+    document.getElementById('modalOverlay').classList.add('show');
+  }
+  function openYT()    { window.open(currentUrl, '_blank'); closeModal(); }
+  function closeModal(){ document.getElementById('modalOverlay').classList.remove('show'); }
+  document.getElementById('modalOverlay').addEventListener('click', e => { if(e.target===document.getElementById('modalOverlay')) closeModal(); });
+  renderCards('all');
+
+  const pContainer = document.getElementById('particles');
+  const colors = ['#a855f7','#3b82f6','#06b6d4','#22c55e','#f59e0b','#ff6b9d'];
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 60 + 20;
+    p.style.cssText = `width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};left:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*15}s;`;
+    pContainer.appendChild(p);
+  }
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+  document.querySelectorAll('.road-item').forEach((el, i) => { el.style.animationDelay = `${i * 0.15}s`; });
+</script>
+</body>
+</html>
